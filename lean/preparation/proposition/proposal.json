@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $Z$ be a finite nonempty set of sites. Let $\\sigma:Z\\to Z$ be an involution and let $\\kappa:Z\\to\\mathbb R$ satisfy $\\kappa(z)>0$ and $\\kappa(z)\\kappa(\\sigma z)=K$ for every $z\\in Z$, with the same real constant $K$.",
+      "id": "finite-weighted-involution",
+      "lean_fragment": "  ∀ (m N : ℕ) (σ : Fin m → Fin m) (κ : Fin m → ℝ) (K : ℝ)\n    (A : Fin N → Fin m → ℝ) (f : Fin N → Set.Ioo (0 : ℝ) 1 → ℝ),\n    0 < m →\n    (∀ z, σ (σ z) = z) →\n    (∀ z, 0 < κ z) →\n    (∀ z, κ z * κ (σ z) = K) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A_\\nu,B_\\nu:Z\\to\\mathbb R$ be real amplitudes for $\\nu=1,\\dots,N$, with $B_\\nu(z)=\\kappa(z)A_\\nu(\\sigma z)$ for every mode and site. The amplitude columns may be linearly dependent.",
+      "id": "dual-amplitudes",
+      "lean_fragment": "    let B : Fin N → Fin m → ℝ := fun ν z => κ z * A ν (σ z)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $f_1,\\dots,f_N:(0,1)\\to\\mathbb R$ be linearly independent as real functions. Require\n$$\ns_z(\\gamma)=\\sum_{\\nu=1}^{N} f_\\nu(\\gamma)\\bigl(A_\\nu(z)+B_\\nu(z)\\bigr)>0\n\\quad\\text{for every }z\\in Z\\text{ and }\\gamma\\in(0,1).\n$$",
+      "id": "spectral-hypotheses",
+      "lean_fragment": "    LinearIndependent ℝ f →\n    let B : Fin N → Fin m → ℝ := fun ν z => κ z * A ν (σ z)\n    let r := Real.sqrt K\n    let plusAmplitude : Fin N → Fin m → ℝ := fun ν z => A ν z + B ν z / r\n    let minusAmplitude : Fin N → Fin m → ℝ := fun ν z => A ν z - B ν z / r\n    (∀ z γ, 0 < Finset.univ.sum (fun ν => f ν γ * (A ν z + B ν z))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $r=\\sqrt K$ and $C^\\ast=1/(1+r)$. Let $A(z)=(A_\\nu(z))_{\\nu=1}^N$ and $B(z)=(B_\\nu(z))_{\\nu=1}^N$. The closed probability simplex is $\\overline{\\Delta}=\\{\\pi:Z\\to[0,\\infty)\\mid\\sum_{z\\in Z}\\pi_z=1\\}$. For $\\pi\\in\\overline{\\Delta}$, define $u_z(\\gamma)=\\sum_{\\nu=1}^{N}f_\\nu(\\gamma)A_\\nu(z)$ and\n$$\nC(\\pi,\\gamma)=\\frac{\\sum_{z\\in Z}\\pi_z u_z(\\gamma)}{\\sum_{z\\in Z}\\pi_z s_z(\\gamma)}.\n$$\nA distribution is insensitive at a real level $c$ when $C(\\pi,\\gamma)=c$ for every $\\gamma\\in(0,1)$.\n\nFind a necessary and sufficient criterion in terms of the amplitudes for the exclusion of insensitivity at every real level $c\\ne C^\\ast$ and for every distribution in $\\overline{\\Delta}$. This includes distributions on the boundary. With $T x=\\sum_{z\\in Z}x_z A(z)$ and $(L_c x)_{\\sigma z}=(1-c)x_{\\sigma z}-c\\kappa(z)x_z$, Lemma Two dot Three expresses the condition to be characterized as\n$$\nT L_c\\pi=\\sum_{z\\in Z}\\pi_z\\bigl((1-c)A(z)-cB(z)\\bigr)\\ne 0\n\\qquad(\\pi\\in\\overline{\\Delta},\\ c\\in\\mathbb R,\\ c\\ne C^\\ast).\n$$",
+      "id": "coupling-and-reduction",
+      "lean_fragment": "    (∀ z γ, 0 < Finset.univ.sum (fun ν => f ν γ * (A ν z + B ν z))) →\n    ((∀ (π : Fin m → ℝ) (c : ℝ),\n        (∀ z, 0 ≤ π z) → Finset.univ.sum π = 1 → c ≠ 1 / (1 + r) →\n        ∃ ν, Finset.univ.sum (fun z => π z * ((1 - c) * A ν z - c * B ν z)) ≠ 0) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Find a necessary and sufficient criterion in terms of the amplitudes for the exclusion of insensitivity at every real level $c\\ne C^\\ast$ and for every distribution in $\\overline{\\Delta}$. This includes distributions on the boundary. With $T x=\\sum_{z\\in Z}x_z A(z)$ and $(L_c x)_{\\sigma z}=(1-c)x_{\\sigma z}-c\\kappa(z)x_z$, Lemma Two dot Three expresses the condition to be characterized as\n$$\nT L_c\\pi=\\sum_{z\\in Z}\\pi_z\\bigl((1-c)A(z)-cB(z)\\bigr)\\ne 0\n\\qquad(\\pi\\in\\overline{\\Delta},\\ c\\in\\mathbb R,\\ c\\ne C^\\ast).\n$$",
+      "id": "closed-simplex-and-nonstructural-levels",
+      "lean_fragment": "    ((∀ (π : Fin m → ℝ) (c : ℝ),\n        (∀ z, 0 ≤ π z) → Finset.univ.sum π = 1 → c ≠ 1 / (1 + r) →\n        ∃ ν, Finset.univ.sum (fun z => π z * ((1 - c) * A ν z - c * B ν z)) ≠ 0) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target asks for both directions of an explicit finite linear feasibility criterion. For each nonempty set $S\\subseteq Z$ with $\\sigma(S)=S$, form the following system with real unknowns $a_z,b_z$ indexed by $S$.\n$$\na_z\\ge 1\\quad(z\\in S),\\qquad\n\\sum_{z\\in S}a_z\\left(A(z)+\\frac{B(z)}{r}\\right)=\n\\sum_{z\\in S}b_z\\left(A(z)-\\frac{B(z)}{r}\\right).\n$$\nEstablish that the exclusion property holds exactly when every system in this finite family is infeasible.",
+      "id": "linear-feasibility-equivalence",
+      "lean_fragment": "    let r := Real.sqrt K\n    let plusAmplitude : Fin N → Fin m → ℝ := fun ν z => A ν z + B ν z / r\n    let minusAmplitude : Fin N → Fin m → ℝ := fun ν z => A ν z - B ν z / r\n    (∀ z γ, 0 < Finset.univ.sum (fun ν => f ν γ * (A ν z + B ν z))) →\n    ((∀ (π : Fin m → ℝ) (c : ℝ),\n        (∀ z, 0 ≤ π z) → Finset.univ.sum π = 1 → c ≠ 1 / (1 + r) →\n        ∃ ν, Finset.univ.sum (fun z => π z * ((1 - c) * A ν z - c * B ν z)) ≠ 0) ↔\n      ∀ S : Finset (Fin m), S.Nonempty → (∀ z ∈ S, σ z ∈ S) →\n        ¬ ∃ a b : Fin m → ℝ,\n          (∀ z ∈ S, 1 ≤ a z) ∧\n          ∀ ν : Fin N,\n            S.sum (fun z => a z * plusAmplitude ν z) =\n              S.sum (fun z => b z * minusAmplitude ν z))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f12cc6acfbd6fb1b5d165f5b79903a2e7e262892",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for a proof in both directions. It compares exclusion at every real level away from the structural level with infeasibility of a finite collection of linear systems formed from the amplitudes.",
+      "credit": "Juan Antonio Vega Coso posed the amplitude question in Section Nine. His reduction in Section Two translates insensitivity into a linear condition, and his example in Section Four shows the limits of maximal response rank.",
+      "motivation": "Maximal response rank describes the set at the structural level, yet other insensitive levels can still occur. An amplitude criterion would decide when every distribution in the closed simplex avoids such levels.",
+      "statement": "Write $r=\\sqrt K$ and $C^\\ast=1/(1+r)$. Let $A(z)=(A_\\nu(z))_{\\nu=1}^N$ and $B(z)=(B_\\nu(z))_{\\nu=1}^N$. The closed probability simplex is $\\overline{\\Delta}=\\{\\pi:Z\\to[0,\\infty)\\mid\\sum_{z\\in Z}\\pi_z=1\\}$. For $\\pi\\in\\overline{\\Delta}$, define $u_z(\\gamma)=\\sum_{\\nu=1}^{N}f_\\nu(\\gamma)A_\\nu(z)$ and\n$$\nC(\\pi,\\gamma)=\\frac{\\sum_{z\\in Z}\\pi_z u_z(\\gamma)}{\\sum_{z\\in Z}\\pi_z s_z(\\gamma)}.\n$$\nA distribution is insensitive at a real level $c$ when $C(\\pi,\\gamma)=c$ for every $\\gamma\\in(0,1)$.\n\nFind a necessary and sufficient criterion in terms of the amplitudes for the exclusion of insensitivity at every real level $c\\ne C^\\ast$ and for every distribution in $\\overline{\\Delta}$. This includes distributions on the boundary. With $T x=\\sum_{z\\in Z}x_z A(z)$ and $(L_c x)_{\\sigma z}=(1-c)x_{\\sigma z}-c\\kappa(z)x_z$, Lemma Two dot Three expresses the condition to be characterized as\n$$\nT L_c\\pi=\\sum_{z\\in Z}\\pi_z\\bigl((1-c)A(z)-cB(z)\\bigr)\\ne 0\n\\qquad(\\pi\\in\\overline{\\Delta},\\ c\\in\\mathbb R,\\ c\\ne C^\\ast).\n$$\n\nThe Lean target asks for both directions of an explicit finite linear feasibility criterion. For each nonempty set $S\\subseteq Z$ with $\\sigma(S)=S$, form the following system with real unknowns $a_z,b_z$ indexed by $S$.\n$$\na_z\\ge 1\\quad(z\\in S),\\qquad\n\\sum_{z\\in S}a_z\\left(A(z)+\\frac{B(z)}{r}\\right)=\n\\sum_{z\\in S}b_z\\left(A(z)-\\frac{B(z)}{r}\\right).\n$$\nEstablish that the exclusion property holds exactly when every system in this finite family is infeasible.",
+      "title": "Amplitude criterion for excluding nonstructural insensitive levels"
+    },
+    "zh": {
+      "contribution": "形式化目标要求证明充要性，将所有非结构实水平的排除性质与一族由振幅构成的有限线性系统均不可行的条件相联系。",
+      "credit": "胡安·安东尼奥·维加·科索在第九节提出振幅判据问题，在第二节证明不敏感性的线性归约，并在第四节给出最大响应秩仍允许其他不敏感水平的例子。",
+      "motivation": "最大响应秩能够刻画结构水平上的分布集合，其他水平仍可能存在不敏感分布。振幅判据可判定闭概率单纯形中的所有分布何时均排除这些水平。",
+      "statement": "记 $r=\\sqrt K$、$C^\\ast=1/(1+r)$，并令 $A(z)=(A_\\nu(z))_{\\nu=1}^N$、$B(z)=(B_\\nu(z))_{\\nu=1}^N$。闭概率单纯形为 $\\overline{\\Delta}=\\{\\pi:Z\\to[0,\\infty)\\mid\\sum_{z\\in Z}\\pi_z=1\\}$。对 $\\pi\\in\\overline{\\Delta}$，定义 $u_z(\\gamma)=\\sum_{\\nu=1}^{N}f_\\nu(\\gamma)A_\\nu(z)$，并令\n$$\nC(\\pi,\\gamma)=\\frac{\\sum_{z\\in Z}\\pi_z u_z(\\gamma)}{\\sum_{z\\in Z}\\pi_z s_z(\\gamma)}.\n$$\n如果对每个 $\\gamma\\in(0,1)$ 都有 $C(\\pi,\\gamma)=c$，则称该分布在实水平 $c$ 不敏感。\n\n求仅用振幅表述的充要判据，以排除闭概率单纯形中所有分布在任意实水平 $c\\ne C^\\ast$ 的不敏感性。此处包括边界分布。令 $T x=\\sum_{z\\in Z}x_z A(z)$，并定义 $(L_c x)_{\\sigma z}=(1-c)x_{\\sigma z}-c\\kappa(z)x_z$。引理二点三将所求刻画的条件写为\n$$\nT L_c\\pi=\\sum_{z\\in Z}\\pi_z\\bigl((1-c)A(z)-cB(z)\\bigr)\\ne 0\n\\qquad(\\pi\\in\\overline{\\Delta},\\ c\\in\\mathbb R,\\ c\\ne C^\\ast).\n$$\n\nLean 目标要求证明一个有限线性可行性判据的两个方向。对每个满足 $\\sigma(S)=S$ 的非空子集 $S\\subseteq Z$，考虑以 $a_z,b_z$ 为实未知数的下列系统，未知数以 $S$ 中的位置为下标。\n$$\na_z\\ge 1\\quad(z\\in S),\\qquad\n\\sum_{z\\in S}a_z\\left(A(z)+\\frac{B(z)}{r}\\right)=\n\\sum_{z\\in S}b_z\\left(A(z)-\\frac{B(z)}{r}\\right).\n$$\n证明所求排除性质成立，当且仅当这族有限系统中的每一个都不可行。",
+      "title": "排除非结构水平不敏感性的振幅判据"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-010643-BE4A-AmplitudeCriterionForNonstructuralInsensitiveLevels",
+  "review_scope": {
+    "boundary_cases": "Distributions can have zero coordinates and may lie on any simplex face. Fixed points and two-element orbits enter the same invariant-subset tests. Positivity of the total spectral sum remains strict.",
+    "correspondence": {
+      "conclusion": "For each admissible data set the target requires a biconditional between universal exclusion and the infeasibility of every specified amplitude system on a nonempty invariant subset.",
+      "correspondence": "Lean checks nonvanishing componentwise, represents finite sites and modes by finite index types and states the two directions of the proposed feasibility characterization explicitly.",
+      "definitions": "The frozen manuscript preserves the coupling ratio, the closed simplex, the structural level and the weighted linear map. The Lean target uses the coefficient version after the reduction in Lemma Two dot Three.",
+      "hypotheses": "The four structural axioms and amplitude duality remain in force together with the two analytic hypotheses. The first amplitude columns may be dependent.",
+      "reviewer": "site-review-t2a1Hnlco3K8SPK00Nu_bMP5WRvgZ9oOyFxpaS7--ew",
+      "scope": "The first question in the full rank paragraph is independent of the adjacent question on generic uniqueness without amplitude duality. The criterion is a proposed response to the first question.",
+      "source_statement": "In the first question of the full rank paragraph in Section Nine, Vega Coso asks for a description in terms of amplitudes that excludes insensitive distributions outside the structural level."
+    },
+    "dependencies": "The manuscript attribution is supported by Definition Two dot One, the analytic equations and assumptions, Definition Two dot Two, Lemma Two dot Three and the first question in Section Nine. The Lean statement imports Mathlib.",
+    "domains": "Finite nonempty sites, finitely many real amplitude modes, spectral parameters in the open unit interval, closed-simplex distributions, unrestricted real levels apart from the structural level, and real feasibility coefficients.",
+    "nonvacuity": "Unit amplitudes and a constant unit spectral function on a one-site skeleton with unit weight meet all the hypotheses. Example Four dot Thirteen of the source exhibits nonstructural insensitivity for other admissible data.",
+    "preparer": "site-publication-f12cc6acfbd6fb1b5d165f5b79903a2e7e262892",
+    "reviewer": "site-review-t2a1Hnlco3K8SPK00Nu_bMP5WRvgZ9oOyFxpaS7--ew",
+    "source_sha256": "1caf0e17ebf3c31064a294692abfdb0d30467be9f6364217f755d3c133f148c4",
+    "target_digest": "726b5b1ddab50678d3ee8e5d8ad740ef91e14fb69966d66b98ab090b54ed6db3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Juan Antonio Vega Coso"
+    ],
+    "locator": "Section Nine, page eighteen, the first question in The exact role of full rank paragraph, asking for a description in terms of the amplitudes.",
+    "path": "README.md",
+    "prior_credit": "Vega Coso posed the question, proved the linear reduction in Lemma Two dot Three, and showed in Example Four dot Thirteen that maximal response rank alone permits insensitivity away from the structural level.",
+    "revision": "f12cc6acfbd6fb1b5d165f5b79903a2e7e262892",
+    "sha256": "1caf0e17ebf3c31064a294692abfdb0d30467be9f6364217f755d3c133f148c4"
+  },
+  "source_digest": "1caf0e17ebf3c31064a294692abfdb0d30467be9f6364217f755d3c133f148c4",
+  "sources": {
+    "README.md": {
+      "sha256": "1caf0e17ebf3c31064a294692abfdb0d30467be9f6364217f755d3c133f148c4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (m N : ℕ) (σ : Fin m → Fin m) (κ : Fin m → ℝ) (K : ℝ)\n    (A : Fin N → Fin m → ℝ) (f : Fin N → Set.Ioo (0 : ℝ) 1 → ℝ),\n    0 < m →\n    (∀ z, σ (σ z) = z) →\n    (∀ z, 0 < κ z) →\n    (∀ z, κ z * κ (σ z) = K) →\n    LinearIndependent ℝ f →\n    let B : Fin N → Fin m → ℝ := fun ν z => κ z * A ν (σ z)\n    let r := Real.sqrt K\n    let plusAmplitude : Fin N → Fin m → ℝ := fun ν z => A ν z + B ν z / r\n    let minusAmplitude : Fin N → Fin m → ℝ := fun ν z => A ν z - B ν z / r\n    (∀ z γ, 0 < Finset.univ.sum (fun ν => f ν γ * (A ν z + B ν z))) →\n    ((∀ (π : Fin m → ℝ) (c : ℝ),\n        (∀ z, 0 ≤ π z) → Finset.univ.sum π = 1 → c ≠ 1 / (1 + r) →\n        ∃ ν, Finset.univ.sum (fun z => π z * ((1 - c) * A ν z - c * B ν z)) ≠ 0) ↔\n      ∀ S : Finset (Fin m), S.Nonempty → (∀ z ∈ S, σ z ∈ S) →\n        ¬ ∃ a b : Fin m → ℝ,\n          (∀ z ∈ S, 1 ≤ a z) ∧\n          ∀ ν : Fin N,\n            S.sum (fun z => a z * plusAmplitude ν z) =\n              S.sum (fun z => b z * minusAmplitude ν z))\n",
+    "state": "preparing",
+    "target_digest": "726b5b1ddab50678d3ee8e5d8ad740ef91e14fb69966d66b98ab090b54ed6db3"
+  },
+  "target_id": "proposition"
+}

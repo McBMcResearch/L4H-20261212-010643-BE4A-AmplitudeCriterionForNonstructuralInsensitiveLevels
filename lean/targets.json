@@ -24,6 +24,30 @@
           "value": "从振幅数据判定何时能排除结构水平以外的不敏感分布。判据须覆盖闭概率单纯形的每个面。"
         }
       },
+      "review": {
+        "boundary_cases": "Distributions can have zero coordinates and may lie on any simplex face. Fixed points and two-element orbits enter the same invariant-subset tests. Positivity of the total spectral sum remains strict.",
+        "correspondence": {
+          "conclusion": "For each admissible data set the target requires a biconditional between universal exclusion and the infeasibility of every specified amplitude system on a nonempty invariant subset.",
+          "correspondence": "Lean checks nonvanishing componentwise, represents finite sites and modes by finite index types and states the two directions of the proposed feasibility characterization explicitly.",
+          "definitions": "The frozen manuscript preserves the coupling ratio, the closed simplex, the structural level and the weighted linear map. The Lean target uses the coefficient version after the reduction in Lemma Two dot Three.",
+          "hypotheses": "The four structural axioms and amplitude duality remain in force together with the two analytic hypotheses. The first amplitude columns may be dependent.",
+          "reviewer": "site-review-t2a1Hnlco3K8SPK00Nu_bMP5WRvgZ9oOyFxpaS7--ew",
+          "scope": "The first question in the full rank paragraph is independent of the adjacent question on generic uniqueness without amplitude duality. The criterion is a proposed response to the first question.",
+          "source_statement": "In the first question of the full rank paragraph in Section Nine, Vega Coso asks for a description in terms of amplitudes that excludes insensitive distributions outside the structural level."
+        },
+        "dependencies": "The manuscript attribution is supported by Definition Two dot One, the analytic equations and assumptions, Definition Two dot Two, Lemma Two dot Three and the first question in Section Nine. The Lean statement imports Mathlib.",
+        "domains": "Finite nonempty sites, finitely many real amplitude modes, spectral parameters in the open unit interval, closed-simplex distributions, unrestricted real levels apart from the structural level, and real feasibility coefficients.",
+        "evidence": {
+          "audit_sha256": "e2bfcc44df9c6ac223f667ce65d516a5fd455b5883dd0293a484b0a7c76e5056",
+          "owner_pull_request": 1,
+          "proposal_sha256": "719e828868860f981d1d4b718473d16a462d5504385325fd3c037b90aa90fc52"
+        },
+        "nonvacuity": "Unit amplitudes and a constant unit spectral function on a one-site skeleton with unit weight meet all the hypotheses. Example Four dot Thirteen of the source exhibits nonstructural insensitivity for other admissible data.",
+        "preparer": "site-publication-f12cc6acfbd6fb1b5d165f5b79903a2e7e262892",
+        "reviewer": "site-review-t2a1Hnlco3K8SPK00Nu_bMP5WRvgZ9oOyFxpaS7--ew",
+        "source_sha256": "1caf0e17ebf3c31064a294692abfdb0d30467be9f6364217f755d3c133f148c4",
+        "target_digest": "726b5b1ddab50678d3ee8e5d8ad740ef91e14fb69966d66b98ab090b54ed6db3"
+      },
       "source": {
         "authors": [
           "Juan Antonio Vega Coso"
@@ -34,7 +58,7 @@
         "revision": "f12cc6acfbd6fb1b5d165f5b79903a2e7e262892",
         "sha256": "1caf0e17ebf3c31064a294692abfdb0d30467be9f6364217f755d3c133f148c4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "726b5b1ddab50678d3ee8e5d8ad740ef91e14fb69966d66b98ab090b54ed6db3"
     }
   }

@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fixed points are included and their positive weight is the square root of the common product. Two-element orbits are also allowed.",
+      "clause": "finite-weighted-involution",
+      "conclusion": "These clauses establish the structural input of the equivalence and ensure the common product is positive.",
+      "definitions": "The site set is represented by a finite index type and the involution is expressed by applying the same map twice.",
+      "dependencies": "The mathematical correspondence uses Definition Two dot One on page three and the positivity observation on page four.",
+      "hypotheses": "The site count is positive, each weight is strictly positive, and every pair of weights along the involution has one common real product.",
+      "nonvacuity": "A one-site set with the identity involution and unit weight satisfies the structural input.",
+      "quantifiers": "The outer binders range over every natural site count and every real weight function on its finite index set.",
+      "scope_and_credit": "The structural assumptions come from Vega Coso and apply in full to the first question in the full rank paragraph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a fixed point the second column is a scalar multiple of the first, and zero amplitude entries are allowed by the duality rule.",
+      "clause": "dual-amplitudes",
+      "conclusion": "Defining the second array from the first represents exactly the pairs of arrays that obey the duality relation.",
+      "definitions": "For a mode and a site, the second amplitude is the weight at the site times the first amplitude at its involution image.",
+      "dependencies": "The connection with the original pair of amplitude arrays is the duality axiom in Definition Two dot One on page four.",
+      "hypotheses": "Vega Coso retains the duality axiom and permits dependencies among the columns of the first amplitude array for this question.",
+      "nonvacuity": "The duality rule determines a unique second array for each first array and introduces no further existence condition.",
+      "quantifiers": "Both amplitude arrays use every mode and every site, with values in the real numbers.",
+      "scope_and_credit": "The relation is credited to Vega Coso, who explicitly removes the full column rank assumption in the question under review.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two endpoints of the parameter interval are excluded. An empty mode family cannot satisfy strict positivity on the nonempty site and parameter domains.",
+      "clause": "spectral-hypotheses",
+      "conclusion": "These assumptions give a positive coupling denominator and permit passage from a functional identity to equality of its mode coefficients.",
+      "definitions": "The total spectral sum is obtained by weighting the sum of the two amplitudes in each mode by the corresponding spectral function.",
+      "dependencies": "The analytic hypotheses and first equation are on page four, and their use in the reduction is stated and proved on page five.",
+      "hypotheses": "The two analytic hypotheses are real linear independence of the spectral functions and pointwise strict positivity of the total spectral sum.",
+      "nonvacuity": "A single constant unit spectral function with positive unit amplitudes for both channels at a one-site skeleton satisfies these assumptions.",
+      "quantifiers": "The positivity assumption ranges over every site and every parameter in the open unit interval. Linear independence applies to the full finite family.",
+      "scope_and_credit": "Vega Coso states these as analytic hypotheses of the results. The frozen target preserves the abstract class of spectral functions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero distribution coordinates simply give zero summands. Normalization leaves at least one positive coordinate, so the coupling denominator stays positive.",
+      "clause": "coupling-and-reduction",
+      "conclusion": "Insensitivity at the specified level is equivalent to the vanishing of every mode coefficient. The Lean condition detects failure of insensitivity by requiring a nonzero coefficient in some mode.",
+      "definitions": "The numerator is the weighted first-channel spectral sum and the denominator is the weighted total sum. The operator output at the involuted site uses the weight at the original site.",
+      "dependencies": "Equation Two gives the coupling, Definition Two dot Two defines insensitivity, and Lemma Two dot Three identifies it with the zero vector of the composite.",
+      "hypotheses": "The distribution is normalized and nonnegative. Strict positivity gives a nonzero denominator, and linear independence identifies each mode coefficient after multiplying by the denominator.",
+      "nonvacuity": "At a one-site unit-weight skeleton with positive unit amplitudes, the coupling evaluates to one half throughout the open interval.",
+      "quantifiers": "For a fixed distribution and real level, the coupling identity is required at every parameter in the open unit interval.",
+      "scope_and_credit": "The coupling definition and the proved reduction are credited to Vega Coso. The frozen target uses this reduction to pose the amplitude criterion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The distributions may be concentrated at a single site or supported on a proper subset. The level can be any real number subject to the single stated exclusion.",
+      "clause": "closed-simplex-and-nonstructural-levels",
+      "conclusion": "The left side requires a nonzero weighted amplitude vector for each pair of distribution and allowed level. At least one mode witnesses each nonzero vector.",
+      "definitions": "The structural level is the reciprocal of one plus the square root of the common orbit product. The simplex is given by nonnegative coordinates summing to one.",
+      "dependencies": "The exact quantification appears in the first question of the full rank paragraph on page eighteen, using the reduction on page five.",
+      "hypotheses": "The orbit product is positive by the structural hypotheses and the analytic hypotheses justify the use of the mode coefficient criterion on every face.",
+      "nonvacuity": "The unit-weight one-site data admit a closed-simplex distribution and every real level other than one half is included in the exclusion condition.",
+      "quantifiers": "For each admissible data set the exclusion condition ranges over every closed-simplex distribution and every real level distinct from the structural level.",
+      "scope_and_credit": "This is the exclusion property Vega Coso asks to characterize in the first question, including the boundary of the original simplex.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On a finite set closure under the involution is equivalent to equality with its image. The family includes single fixed points, two-site orbits, proper unions of orbits, and the entire site set when applicable.",
+      "clause": "linear-feasibility-equivalence",
+      "conclusion": "The biconditional requires both that universal exclusion imply infeasibility of every system and that this infeasibility imply universal exclusion.",
+      "definitions": "The two column families add and subtract the second amplitude divided by the positive square root, respectively. Each system sums only over its specified subset.",
+      "dependencies": "The amplitude systems are the proposed criterion. The paper supplies the structural hypotheses and linear reduction used to state the exclusion side of the equivalence.",
+      "hypotheses": "The first coefficient at every site in the subset is at least one. The second coefficients are unrestricted real numbers, and no additional amplitude rank condition is imposed.",
+      "nonvacuity": "The site set itself is a nonempty test subset. At a one-site unit-weight skeleton with unit amplitudes the plus column is two and the minus column is zero, so infeasibility is substantive.",
+      "quantifiers": "The criterion ranges over every nonempty involution-invariant subset and forbids a simultaneous solution in two real coefficient families, with equality required in every mode.",
+      "scope_and_credit": "Vega Coso asks for an amplitude characterization on page eighteen. The proposed finite feasibility formulation is the new proof obligation, with no attribution to a theorem of that paper.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "719e828868860f981d1d4b718473d16a462d5504385325fd3c037b90aa90fc52",
+  "repository": "lean4human/L4H-20261212-010643-BE4A-AmplitudeCriterionForNonstructuralInsensitiveLevels",
+  "reviewer_operation": "site-review-t2a1Hnlco3K8SPK00Nu_bMP5WRvgZ9oOyFxpaS7--ew",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen text carries every structural, duality and analytic assumption retained in the first question of Section Nine. It covers every probability distribution on the closed simplex and every real level other than the structural level, with all-parameter insensitivity reduced to the mode coefficients by Lemma Two dot Three. It supplies the candidate criterion as a separate proof obligation and requires both directions for every admissible data set. The adjoining perturbation question and the response rank results are separately identified in the source.",
+  "source_digest": "1caf0e17ebf3c31064a294692abfdb0d30467be9f6364217f755d3c133f148c4",
+  "target_id": "proposition"
+}
