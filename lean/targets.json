@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-010643-BE4A-AmplitudeCriterionForNonstructuralInsensitiveLevels",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Write $r=\\sqrt K$ and $C^\\ast=1/(1+r)$. Let $A(z)=(A_\\nu(z))_{\\nu=1}^N$ and $B(z)=(B_\\nu(z))_{\\nu=1}^N$. The closed probability simplex is $\\overline{\\Delta}=\\{\\pi:Z\\to[0,\\infty)\\mid\\sum_{z\\in Z}\\pi_z=1\\}$. For $\\pi\\in\\overline{\\Delta}$, define $u_z(\\gamma)=\\sum_{\\nu=1}^{N}f_\\nu(\\gamma)A_\\nu(z)$ and\n$$\nC(\\pi,\\gamma)=\\frac{\\sum_{z\\in Z}\\pi_z u_z(\\gamma)}{\\sum_{z\\in Z}\\pi_z s_z(\\gamma)}.\n$$\nA distribution is insensitive at a real level $c$ when $C(\\pi,\\gamma)=c$ for every $\\gamma\\in(0,1)$.\n\nFind a necessary and sufficient criterion in terms of the amplitudes for the exclusion of insensitivity at every real level $c\\ne C^\\ast$ and for every distribution in $\\overline{\\Delta}$. This includes distributions on the boundary. With $T x=\\sum_{z\\in Z}x_z A(z)$ and $(L_c x)_{\\sigma z}=(1-c)x_{\\sigma z}-c\\kappa(z)x_z$, Lemma Two dot Three expresses the condition to be characterized as\n$$\nT L_c\\pi=\\sum_{z\\in Z}\\pi_z\\bigl((1-c)A(z)-cB(z)\\bigr)\\ne 0\n\\qquad(\\pi\\in\\overline{\\Delta},\\ c\\in\\mathbb R,\\ c\\ne C^\\ast).\n$$\n\nThe Lean target asks for both directions of an explicit finite linear feasibility criterion. For each nonempty set $S\\subseteq Z$ with $\\sigma(S)=S$, form the following system with real unknowns $a_z,b_z$ indexed by $S$.\n$$\na_z\\ge 1\\quad(z\\in S),\\qquad\n\\sum_{z\\in S}a_z\\left(A(z)+\\frac{B(z)}{r}\\right)=\n\\sum_{z\\in S}b_z\\left(A(z)-\\frac{B(z)}{r}\\right).\n$$\nEstablish that the exclusion property holds exactly when every system in this finite family is infeasible.",
+          "title": "Amplitude criterion for excluding nonstructural insensitive levels",
+          "value": "Determine when the amplitude data alone rule out an insensitive distribution away from the structural level. The criterion covers distributions on every face of the closed simplex."
+        },
+        "zh": {
+          "statement": "记 $r=\\sqrt K$、$C^\\ast=1/(1+r)$，并令 $A(z)=(A_\\nu(z))_{\\nu=1}^N$、$B(z)=(B_\\nu(z))_{\\nu=1}^N$。闭概率单纯形为 $\\overline{\\Delta}=\\{\\pi:Z\\to[0,\\infty)\\mid\\sum_{z\\in Z}\\pi_z=1\\}$。对 $\\pi\\in\\overline{\\Delta}$，定义 $u_z(\\gamma)=\\sum_{\\nu=1}^{N}f_\\nu(\\gamma)A_\\nu(z)$，并令\n$$\nC(\\pi,\\gamma)=\\frac{\\sum_{z\\in Z}\\pi_z u_z(\\gamma)}{\\sum_{z\\in Z}\\pi_z s_z(\\gamma)}.\n$$\n如果对每个 $\\gamma\\in(0,1)$ 都有 $C(\\pi,\\gamma)=c$，则称该分布在实水平 $c$ 不敏感。\n\n求仅用振幅表述的充要判据，以排除闭概率单纯形中所有分布在任意实水平 $c\\ne C^\\ast$ 的不敏感性。此处包括边界分布。令 $T x=\\sum_{z\\in Z}x_z A(z)$，并定义 $(L_c x)_{\\sigma z}=(1-c)x_{\\sigma z}-c\\kappa(z)x_z$。引理二点三将所求刻画的条件写为\n$$\nT L_c\\pi=\\sum_{z\\in Z}\\pi_z\\bigl((1-c)A(z)-cB(z)\\bigr)\\ne 0\n\\qquad(\\pi\\in\\overline{\\Delta},\\ c\\in\\mathbb R,\\ c\\ne C^\\ast).\n$$\n\nLean 目标要求证明一个有限线性可行性判据的两个方向。对每个满足 $\\sigma(S)=S$ 的非空子集 $S\\subseteq Z$，考虑以 $a_z,b_z$ 为实未知数的下列系统，未知数以 $S$ 中的位置为下标。\n$$\na_z\\ge 1\\quad(z\\in S),\\qquad\n\\sum_{z\\in S}a_z\\left(A(z)+\\frac{B(z)}{r}\\right)=\n\\sum_{z\\in S}b_z\\left(A(z)-\\frac{B(z)}{r}\\right).\n$$\n证明所求排除性质成立，当且仅当这族有限系统中的每一个都不可行。",
+          "title": "排除非结构水平不敏感性的振幅判据",
+          "value": "从振幅数据判定何时能排除结构水平以外的不敏感分布。判据须覆盖闭概率单纯形的每个面。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Juan Antonio Vega Coso"
+        ],
+        "locator": "Section Nine, page eighteen, the first question in The exact role of full rank paragraph, asking for a description in terms of the amplitudes.",
+        "path": "README.md",
+        "prior_credit": "Vega Coso posed the question, proved the linear reduction in Lemma Two dot Three, and showed in Example Four dot Thirteen that maximal response rank alone permits insensitivity away from the structural level.",
+        "revision": "f12cc6acfbd6fb1b5d165f5b79903a2e7e262892",
+        "sha256": "1caf0e17ebf3c31064a294692abfdb0d30467be9f6364217f755d3c133f148c4"
+      },
+      "state": "preparing",
+      "target_digest": "726b5b1ddab50678d3ee8e5d8ad740ef91e14fb69966d66b98ab090b54ed6db3"
+    }
+  }
 }
