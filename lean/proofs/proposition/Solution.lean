@@ -360,7 +360,7 @@ private lemma be4a_dir2 {m N : ℕ} (σ : Fin m → Fin m) (κ : Fin m → ℝ) 
       dsimp only [π]; ring
     rw [hdiv, htot, zero_div]
 
-theorem wishpool_target_proof : wishpool_target_prop := by
+theorem wishpool_solution : wishpool_target_prop := by
   intro m N σ κ K A f hm hσ hκpos hκK _hli
   dsimp only
   intro _hpos
